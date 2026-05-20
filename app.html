@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الزيارة البيداغوجية المدرسية الشاملة</title>
+    
+    <!-- الخطوط الرسمية الفاخرة للواجهة والبرمجة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- مكتبة Tailwind CSS للتنسيق السريع والعصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        cyberDark: '#050811',
+                        cardDark: 'rgba(13, 20, 38, 0.45)',
+                        primaryCyan: '#00f2fe',
+                        primaryPurple: '#a855f7',
+                        primaryGold: '#fbbf24',
+                        primaryOrange: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* أنماط وتأثيرات مخصصة للعرض الاحترافي المتكامل */
+        body {
+            background-color: #04060d;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.03) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        /* تأثير الزجاج المتوهج المخصص للشرائح */
+        .glass-panel {
+            background: rgba(10, 16, 32, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card-interactive {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card-interactive:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 242, 254, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0, 242, 254, 0.05);
+        }
+
+        /* إدارة عرض وتأثيرات انتقال الشرائح */
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            transform: scale(0.98);
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* شريط التقدم العلوي الدقيق */
+        .progress-indicator {
+            height: 4px;
+            transition: width 0.3s ease-out;
+        }
+
+        /* تخصيص شريط التمرير الجانبي */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(10, 16, 32, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(168, 85, 247, 0.3);
+            border-radius: 10px;
+        }
+
+        /* تنسيقات الطباعة والتصدير الفائق للـ PDF */
+        @media print {
+            @page {
+                size: landscape;
+                margin: 0;
+            }
+            html, body {
+                background-color: #04060d !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                width: 100% !important;
+                height: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            header, footer, #sidebar, .fixed, .progress-indicator, button {
+                display: none !important;
+            }
+            main {
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+                height: 100% !important;
+                display: block !important;
+            }
+            .slide {
+                display: flex !important;
+                opacity: 1 !important;
+                transform: none !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                height: 100vh !important;
+                width: 100vw !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 60px 80px !important;
+                box-sizing: border-box !important;
+                background-color: #04060d !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-100 overflow-hidden min-height-screen select-none">
+
+    <!-- شريط التقدم العلوي التفاعلي -->
+    <div class="fixed top-0 left-0 right-0 z-50 bg-slate-900/40 backdrop-blur-md h-1.5 border-b border-white/5">
+        <div id="progressBar" class="progress-indicator bg-gradient-to-r from-cyan-400 via-purple-500 to-orange-500 w-0 h-full shadow-[0_0_10px_rgba(0,242,254,0.5)]"></div>
+    </div>
+
+    <!-- الهيكل الخارجي لجهاز العرض التفاعلي -->
+    <div class="relative w-full h-screen flex flex-col justify-between p-4 md:p-8 z-10">
+        
+        <!-- الترويسة العلوية الثابتة مع تفاصيل المحطات البيداغوجية -->
+        <header class="flex items-center justify-between w-full max-w-7xl mx-auto px-4 py-2 bg-slate-900/40 backdrop-blur-md rounded-2xl border border-white/5 shadow-lg">
+            <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></div>
+                <span class="text-xs md:text-sm font-semibold tracking-wider text-slate-300 font-cairo">الزيارة البيداغوجية المدرسية التفاعلية</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs md:text-sm text-slate-400">
+                <span id="currentSectionTitle" class="hidden md:inline-block font-medium text-purple-300">البداية</span>
+                <span class="bg-slate-800/80 px-3 py-1 rounded-full border border-white/5 font-mono" id="slideCounter">1 / 18</span>
+            </div>
+        </header>
+
+        <!-- منطقة العرض الرئيسية للشرائح (بقياس مثالي ومحاذاة مركزية مرنة) -->
+        <main class="flex-grow flex items-center justify-center max-w-7xl w-full mx-auto my-6 overflow-hidden relative">
+            
+            <!-- الشريحة 1: غلاف العرض البيداغوجي الفخم -->
+            <section class="slide active flex-col justify-center items-center text-center w-full h-full glass-panel rounded-3xl p-8 md:p-16 border border-cyan-500/15 relative overflow-hidden" data-section="البداية">
+                <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/40 border border-cyan-400/30 text-cyan-300 text-xs md:text-sm mb-8 font-cairo">
+                    <i class="fas fa-school text-cyan-400"></i>
+                    <span>تطوير وتوجيه جيل الغد</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-7xl font-black font-cairo leading-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-cyan-400 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+                    زيارة بيداغوجية لمدرسة
+                </h1>
+                
+                <div class="w-24 h-1.5 bg-gradient-to-r from-cyan-400 to-purple-500 my-8 rounded-full"></div>
+                
+                <p class="text-lg md:text-2xl text-slate-300 max-w-3xl leading-relaxed font-light">
+                    خطوة ملهمة نحو آفاق المستقبل ورش تفاعلية لاستكشاف العلوم التكنولوجية الحديثة
+                </p>
+            </section>
+
+            <!-- الشريحة 2: برنامج الزيارة والورش التعليمية الأربعة بالتفصيل المكتوب -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="جدول الأعمال">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-purple-500 pr-4">برنامج الزيارة والورش التعليمية</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                    
+                    <!-- كارت الروبوتات -->
+                    <div class="glass-card-interactive p-6 rounded-2xl flex gap-4 border-r-4 border-r-cyan-400">
+                        <div class="text-3xl text-cyan-400 mt-1"><i class="fas fa-robot"></i></div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2 font-cairo">الورشة الأولى: الروبوتات</h3>
+                            <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                                مقدمة تمهيدية مبسطة حول هندسة الروبوتات والآلات الذكية تليها باقة من التطبيقات العملية الحية المباشرة أمام أعين الطلاب، مع مسابقة تفاعلية مفتوحة لقياس شغف الطلاب ومعلوماتهم.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- كارت الذكاء الاصطناعي -->
+                    <div class="glass-card-interactive p-6 rounded-2xl flex gap-4 border-r-4 border-r-purple-500">
+                        <div class="text-3xl text-purple-400 mt-1"><i class="fas fa-brain"></i></div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2 font-cairo">الورشة الثانية: الذكاء الاصطناعي</h3>
+                            <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                                رحلة ثرية تبدأ بمفاهيم الذكاء الاصطناعي الأساسية وتطبيقاته الملموسة المحددة، ثم تنتقل إلى فقرة ترفيهية تفاعلية تتضمن ألعاباً ذكية حرة، وتنتهي بمسابقة اختبار شاملة وتنافسية ومفتوحة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- كارت اللغات العالمية -->
+                    <div class="glass-card-interactive p-6 rounded-2xl flex gap-4 border-r-4 border-r-amber-500">
+                        <div class="text-3xl text-amber-400 mt-1"><i class="fas fa-language"></i></div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2 font-cairo">الورشة الثالثة: اللغات العالمية وثقافاتها</h3>
+                            <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                                اكتشاف الثقافات واللغات العالمية بأسلوب ترفيهي إبداعي يدمج بين النطق السليم، الأناشيد الإيقاعية والألعاب التفاعلية لترسيخ المهارات اللغوية لدى الأطفال.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- كارت الفنون والرسوم المتحركة -->
+                    <div class="glass-card-interactive p-6 rounded-2xl flex gap-4 border-r-4 border-r-orange-500">
+                        <div class="text-3xl text-orange-400 mt-1"><i class="fas fa-palette"></i></div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2 font-cairo">الورشة الرابعة: الفنون والرسوم المتحركة</h3>
+                            <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                                فضاء إبداعي تفاعلي يهدف لإطلاق خيال الأطفال وتنمية تواصلهم التعبيري والجسدي عبر الأناشيد الجماعية، الألعاب الإيمائية التنافسية، والأنشطة التشكيلية المبهجة.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- الشريحة 3: فاصل الورشة الأولى (الروبوتات) -->
+            <section class="slide flex-col justify-center items-center text-center w-full h-full glass-panel rounded-3xl p-8 md:p-16 border border-cyan-400/20 relative" data-section="الروبوتات">
+                <div class="absolute inset-0 bg-radial-gradient from-cyan-950/20 to-transparent pointer-events-none"></div>
+                <div class="w-24 h-24 rounded-2xl bg-cyan-950/50 border border-cyan-400/30 flex items-center justify-center text-5xl text-cyan-400 mb-8 shadow-[0_0_30px_rgba(0,242,254,0.15)]">
+                    <i class="fas fa-robot animate-bounce"></i>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black font-cairo text-white mb-4">الورشة الأولى</h1>
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-cyan-400 mb-6">عالم الروبوتات والآلات</h2>
+                <div class="w-16 h-1 bg-cyan-400 my-4 rounded-full"></div>
+                <p class="text-lg md:text-2xl text-slate-300 max-w-2xl leading-relaxed">
+                    استكشاف الهياكل الحركية وتطوير شغف التفكير البرمجي والهندسي لدى الطلاب في هذه المحطة التفاعلية
+                </p>
+            </section>
+
+            <!-- الشريحة 4: الروبوتات وتطبيقاتها العملية الفورية -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="الروبوتات">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-cyan-400 pr-4">الروبوتات وتطبيقاتها التطبيقية المباشرة</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center w-full">
+                    <div class="space-y-6">
+                        <div class="glass-card-interactive p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-cyan-400 mb-3 font-cairo flex items-center gap-2">
+                                <i class="fas fa-info-circle"></i> مقدمة مبسطة عن الروبوتات
+                            </h3>
+                            <p class="text-sm md:text-base text-slate-200 leading-relaxed font-light">
+                                تعريف شيق يعرف الطالب بأساسيات العلوم الهندسية والحوسبية التي تجعل الآلة قادرة على الاستجابة للمدخلات وتنفيذ الأوامر بدقة وذكاء ذاتي.
+                            </p>
+                        </div>
+                        
+                        <div class="glass-card-interactive p-6 rounded-2xl border-l-2 border-cyan-400">
+                            <h3 class="text-lg font-bold text-white mb-3 font-cairo">تطبيقات عملية واقعية تنفذ أمام أعين الطلاب:</h3>
+                            <ul class="space-y-3 text-sm md:text-base text-slate-300 font-light">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-play text-cyan-400 mt-1 text-xs"></i>
+                                    <span>تجارب حية ومباشرة لتشغيل روبوتات تعليمية حركية تفاعلية في الفصل الدراسي.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-play text-cyan-400 mt-1 text-xs"></i>
+                                    <span>استعراض طرق التحكم والتوجيه المباشر لإظهار دور الحساسات والبرمجة فعلياً.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-play text-cyan-400 mt-1 text-xs"></i>
+                                    <span>تطبيقات مرنة ومفتوحة تتيح للطلاب التفاعل التجربة، وفهم الآليات بأنفسهم.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-80 md:h-96">
+                        <img src="https://www.diversifiedspaces.com/wp-content/uploads/Robotics-Classroom-Blog-Post-Feature-Image.jpg" onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800'" class="w-full h-full object-cover" alt="ورشة الروبوتات المدرسية">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent flex items-end p-6">
+                            <p class="text-sm text-cyan-200 font-medium">الطلاب يستكشفون المكونات الحركية والتصميم الميكانيكي الفعلي</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الشريحة 5: مسابقات الروبوتات التفاعلية والجوائز (مفتوحة) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="الروبوتات">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-cyan-400 pr-4">مسابقة واختبار تفاعلي للروبوتات</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                    
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-cyan-950/50 border border-cyan-400/30 flex items-center justify-center text-xl text-cyan-400 mb-4">
+                                <i class="fas fa-question"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3 font-cairo">تحديات تفاعلية فورية</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">
+                                أسئلة ومسابقات تفاعلية ومرنة يتم طرحها ومناقشتها مباشرة مع الطلاب لقياس مدى استيعابهم للمبادئ والآليات البرمجية المعروضة.
+                            </p>
+                        </div>
+                        <span class="text-xs text-cyan-400 font-mono mt-4">نقاش تفاعلي مفتوح</span>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-950/50 border border-purple-400/30 flex items-center justify-center text-xl text-purple-400 mb-4">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3 font-cairo">بث روح الاستكشاف</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">
+                                مجموعة من الأسئلة المتدرجة والمفتوحة التي تحفز الطلاب على التفكير النقدي وتخيل الحلول الإبداعية لمشاكل واقعية بواسطة الروبوتات.
+                            </p>
+                        </div>
+                        <span class="text-xs text-purple-400 font-mono mt-4">تحديات هندسية حرة</span>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-amber-950/50 border border-amber-400/30 flex items-center justify-center text-xl text-amber-400 mb-4">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3 font-cairo">مكافآت وتحفيز</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">
+                                تكريم ومكافأة الطلاب المتفاعلين وأصحاب الحلول المبتكرة لبث روح الحماس وتشجيع التعلم التكنولوجي المستمر.
+                            </p>
+                        </div>
+                        <span class="text-xs text-amber-400 font-mono mt-4">تقدير معنوي وجوائز تفاعلية</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- الشريحة 6: فاصل الورشة الثانية (الذكاء الاصطناعي) -->
+            <section class="slide flex-col justify-center items-center text-center w-full h-full glass-panel rounded-3xl p-8 md:p-16 border border-purple-400/20 relative" data-section="الذكاء الاصطناعي">
+                <div class="absolute inset-0 bg-radial-gradient from-purple-950/20 to-transparent pointer-events-none"></div>
+                <div class="w-24 h-24 rounded-2xl bg-purple-950/50 border border-purple-400/30 flex items-center justify-center text-5xl text-purple-400 mb-8 shadow-[0_0_30px_rgba(168,85,247,0.15)]">
+                    <i class="fas fa-brain animate-pulse"></i>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black font-cairo text-white mb-4">الورشة الثانية</h1>
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-purple-400 mb-6">آفاق الذكاء الاصطناعي</h2>
+                <div class="w-16 h-1 bg-purple-400 my-4 rounded-full"></div>
+                <p class="text-lg md:text-2xl text-slate-300 max-w-2xl leading-relaxed">
+                    التعرف على القدرات الحاسوبية التي تحاكي الذكاء البشري وترسم مستقبل العلوم البرمجية والصناعات الذكية
+                </p>
+            </section>
+
+            <!-- الشريحة 7: مفاهيم الذكاء الاصطناعي والمهن المستقبلية للطلاب -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="الذكاء الاصطناعي">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-purple-500 pr-4">مفهوم الذكاء الاصطناعي والمهن المستقبلية</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-4">
+                    
+                    <div class="glass-card-interactive p-6 rounded-2xl border-t-4 border-purple-400">
+                        <h3 class="text-lg font-bold text-white mb-3 font-cairo flex items-center gap-2">
+                            <i class="fas fa-circle-question text-purple-400"></i> ما هو الذكاء الاصطناعي؟
+                        </h3>
+                        <p class="text-sm md:text-base text-slate-300 leading-relaxed font-light">
+                            محاكاة حاسوبية ذكية لعمليات التفكير البشري، تمكن الأنظمة من تحليل البيانات الضخمة التعرف على الأنماط والتعلم والتطور المستمر ذاتياً.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl border-t-4 border-purple-400">
+                        <h3 class="text-lg font-bold text-white mb-3 font-cairo flex items-center gap-2">
+                            <i class="fas fa-eye text-purple-400"></i> أمثلة واقعية ملموسة
+                        </h3>
+                        <p class="text-sm md:text-base text-slate-300 leading-relaxed font-light">
+                            مساعد الهواتف الذكية الصوتي التفاعلي محركات البحث الذكية فائقة السرعة. وأنظمة ترشيح الفيديوهات والصور التي تلائم اهتمامنا اليومي بدقة.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl border-t-4 border-purple-400">
+                        <h3 class="text-lg font-bold text-white mb-3 font-cairo flex items-center gap-2">
+                            <i class="fas fa-graduation-cap text-purple-400"></i> البرمجة ومهن المستقبل
+                        </h3>
+                        <p class="text-sm md:text-base text-slate-300 leading-relaxed font-light">
+                            تمثل البرمجة لغة العصر الحالية والخطوة الأساسية لتمكين الطلاب من قيادة مهن الغد الواعدة كمتخصصي تعلم الآلة ومطوري النظم الذكية ومحللي البيانات.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- الشريحة 8: تطبيقات برمجية وعملية محددة في الذكاء الاصطناعي (الجدول الأصلي) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="الذكاء الاصطناعي">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-6 border-r-4 border-purple-500 pr-4">تطبيقات برمجية وعملية محددة في الذكاء الاصطناعي</h2>
+                
+                <div class="overflow-x-auto w-full border border-white/10 rounded-2xl">
+                    <table class="w-full text-right border-collapse text-xs md:text-sm">
+                        <thead>
+                            <tr class="bg-purple-950/40 text-purple-300 border-b border-white/15">
+                                <th class="p-4 font-bold font-cairo">البرنامج العملي والتطبيق</th>
+                                <th class="p-4 font-bold font-cairo">شرح مبسط لآلية عمل التقنية</th>
+                                <th class="p-4 font-bold font-cairo">الهدف التعليمي والفائدة الأساسية</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-bold text-white">التعرف الذكي على الصور</td>
+                                <td class="p-4 text-slate-300">خوارزميات مبرمجة لتصنيف الأجسام والوجوه وفهم تفاصيل المحيط بدقة بالغة.</td>
+                                <td class="p-4 text-slate-300">تحسين نظم البحث وتطوير المساعدات الذكية في مجالات القيادة الذاتية والأمن.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-bold text-white">عداد الأشخاص الفوري</td>
+                                <td class="p-4 text-slate-300">البث المباشر للفيديو وتحديث أعداد المتواجدين تلقائياً في الغرفة.</td>
+                                <td class="p-4 text-slate-300">حماية وتأمين المنشآت الحيوية والتنظيم الفعال لحشود الأفراد والزوار.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-bold text-white">تطبيقات كشف وفرز النفايات</td>
+                                <td class="p-4 text-slate-300">فحص وتصنيف دقيق للمخلفات والقمامة بناء على المادة المصنوعة والشكل الهندسي.</td>
+                                <td class="p-4 text-slate-300">دعم الاستدامة البيئية ورفع الكفاءة التشغيلية لمصانع تدوير النفايات الذكية.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-bold text-white">الفأرة الذكية بالتعابير</td>
+                                <td class="p-4 text-slate-300">توجيه مؤشر الشاشة والتحكم بالحاسوب عبر إيماءات الرأس والوجه وحركة العينين.</td>
+                                <td class="p-4 text-slate-300">تمكين ذوي الاحتياجات الخاصة من استخدام المنصات التعليمية بسهولة بالغة.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- الشريحة 9: الألعاب التفاعلية للذكاء الاصطناعي (مفتوحة) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="الذكاء الاصطناعي">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-purple-500 pr-4">الألعاب التفاعلية والأنشطة التطبيقية للطلاب</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center w-full">
+                    <div class="space-y-6">
+                        <div class="glass-card-interactive p-6 rounded-2xl flex gap-4">
+                            <div class="text-3xl text-purple-400"><i class="fas fa-gamepad"></i></div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white mb-2 font-cairo">عالم الألعاب الذكية المفتوح</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed font-light">
+                                    تجربة تعليمية مشوقة تهدف لتفعيل تفاعل الطلاب التنافسي من خلال ألعاب برمجية وتجريبية حية ومرحة.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card-interactive p-6 rounded-2xl flex gap-4">
+                            <div class="text-3xl text-purple-400"><i class="fas fa-sliders"></i></div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white mb-2 font-cairo">تحديات حرة ومباشرة</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed font-light">
+                                    إتاحة الفرصة للطلاب لاختبار وتدريب خوارزميات برمجية بسيطة، وتجربة التعلم الآلي بطرق تفاعلية تثير الفضول العلمي لديهم دون قيود محددة سلفاً.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-80 md:h-96">
+                        <img src="https://learningmole.com/wp-content/uploads/2026/03/v2-19qxrp-knw5o.jpg" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800'" class="w-full h-full object-cover" alt="تحديات الذكاء الاصطناعي للأطفال">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent flex items-end p-6">
+                            <p class="text-sm text-purple-200 font-medium">الأطفال يتعلمون طرق تدريب النماذج الرياضية البسيطة والتعلم باللعب</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الشريحة 10: اختبار تفاعلي في الذكاء الاصطناعي (مفتوح) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="الذكاء الاصطناعي">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-purple-500 pr-4">اختبار سريع وتنافسي في الذكاء الاصطناعي</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                    
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-950/50 border border-purple-400/30 flex items-center justify-center text-xl text-purple-400 mb-4">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-3 font-cairo">أسئلة ومناقشات حيوية</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">
+                                طرح حزمة من التساؤلات والسيناريوهات المفتوحة والتفاعلية التي تشعل الشغف وتحث الطلاب على تحليل دور الذكاء الاصطناعي في بيئتهم اليومية.
+                            </p>
+                        </div>
+                        <span class="text-xs text-purple-400 font-mono mt-4">نقاش تفاعلي مفتوح</span>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-950/50 border border-purple-400/30 flex items-center justify-center text-xl text-purple-400 mb-4">
+                                <i class="fas fa-gears"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-3 font-cairo">تفكير نقدي واعد</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">
+                                تحديات ذهنية تفاعلية ومفتوحة تساعد على قياس مدى استيعاب الطلاب لأبعاد التكنولوجيا الحديثة وأخلاقيات استخدامها وتأثيرها على مهن المستقبل.
+                            </p>
+                        </div>
+                        <span class="text-xs text-purple-400 font-mono mt-4">تحليل الأثر والأخلاقيات</span>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-950/50 border border-purple-400/30 flex items-center justify-center text-xl text-purple-400 mb-4">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-3 font-cairo">تقدير المتميزين وتكريمهم</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">
+                                فرص ممتعة ومحفزة تتيح لجميع الطلاب المشاركة وإبداء آرائهم، مع تكريم خاص لأصحاب الإجابات والمشاركات الأكثر ذكاء وإقناعاً.
+                            </p>
+                        </div>
+                        <span class="text-xs text-purple-400 font-mono mt-4">توزيع جوائز تقديرية</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- الشريحة 11: فاصل الورشة الثالثة (اللغات العالمية وثقافات العالم) -->
+            <section class="slide flex-col justify-center items-center text-center w-full h-full glass-panel rounded-3xl p-8 md:p-16 border border-amber-400/20 relative" data-section="اللغات العالمية">
+                <div class="absolute inset-0 bg-radial-gradient from-amber-950/20 to-transparent pointer-events-none"></div>
+                <div class="w-24 h-24 rounded-2xl bg-amber-950/50 border border-amber-400/30 flex items-center justify-center text-5xl text-amber-400 mb-8 shadow-[0_0_30px_rgba(245,158,11,0.15)]">
+                    <i class="fas fa-language animate-bounce"></i>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black font-cairo text-white mb-4">الورشة الثالثة</h1>
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-amber-400 mb-6">عالم اللغات وثقافات العالم</h2>
+                <div class="w-16 h-1 bg-amber-400 my-4 rounded-full"></div>
+                <p class="text-lg md:text-2xl text-slate-300 max-w-2xl leading-relaxed">
+                    رحلة بيداغوجية ممتعة لاستكشاف التنوع الثقافي واللغوي وتطوير مهارات التعبير والنطق لدى الطلاب
+                </p>
+            </section>
+
+            <!-- الشريحة 12: أهداف ورشة اللغات الأجنبية (العامة) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="اللغات العالمية">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-amber-500 pr-4">أهداف ورشة اللغات الأجنبية</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                    
+                    <div class="glass-card-interactive p-6 rounded-2xl flex items-start gap-4 border-l-2 border-amber-400">
+                        <div class="text-2xl text-amber-400"><i class="fas fa-globe"></i></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1 font-cairo">اكتشاف اللغات وثقافات العالم</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">فتح آفاق جديدة للطلاب للتعرف على تنوع العالم واللغات الأكثر انتشاراً وتأثيراً وثقافات الشعوب العريقة.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex items-start gap-4 border-l-2 border-amber-400">
+                        <div class="text-2xl text-amber-400"><i class="fas fa-face-laugh-beam"></i></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1 font-cairo">التعلم الفعال والممتع</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">استخدام الألعاب والأنشطة الترفيهية لتسهيل ترسيخ الحصيلة اللغوية والكلمات الأساسية وحفظها بيسر.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex items-start gap-4 border-l-2 border-amber-400">
+                        <div class="text-2xl text-amber-400"><i class="fas fa-headset"></i></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1 font-cairo">تطوير الاستماع والنطق</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">التركيز على تدريب الأذن لتلقي الأصوات الجديدة ومحاكاتها السليمة، لضمان مهارات نطق دقيقة ومخارج صحيحة.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex items-start gap-4 border-l-2 border-amber-400">
+                        <div class="text-2xl text-amber-400"><i class="fas fa-wand-magic-sparkles"></i></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1 font-cairo">تحفيز خيال الأطفال الإبداعي</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed font-light">ربط الكلمات اللغوية بالحركة والتلوين وصياغة رموز فنية مميزة تساعد على تفعيل الشق الإبداعي عند الصغار.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- الشريحة 13: مخطط برنامج اللغات للمرحلة الابتدائية (العام) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="اللغات العالمية">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-amber-500 pr-4">مخطط برنامج اللغات للمرحلة الابتدائية</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 w-full">
+                    
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between border-b-4 border-amber-500">
+                        <div>
+                            <div class="text-4xl font-black text-amber-400 font-mono mb-4">01</div>
+                            <h3 class="text-lg font-bold text-white mb-2 font-cairo">الأصوات اللغوية الأساسية</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-light">
+                                التعرف المبدئي على الأصوات اللغوية الأساسية وحروف المد والحركات المميزة للغة المستهدفة لتمهيد النطق.
+                            </p>
+                        </div>
+                        <span class="text-[10px] text-amber-400/80 font-mono mt-4">مدخل حركي تعبيري</span>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between border-b-4 border-amber-500">
+                        <div>
+                            <div class="text-4xl font-black text-amber-400 font-mono mb-4">02</div>
+                            <h3 class="text-lg font-bold text-white mb-2 font-cairo">نطق النغمات والمخارج</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-light">
+                                التمرن التفاعلي على ضبط نطق النغمات الصوتية ومخارج الحروف المختلفة لضمان الفهم السليم والذوق اللغوي الصحيح.
+                            </p>
+                        </div>
+                        <span class="text-[10px] text-amber-400/80 font-mono mt-4">أداء شفهي متقن</span>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between border-b-4 border-amber-500">
+                        <div>
+                            <div class="text-4xl font-black text-amber-400 font-mono mb-4">03</div>
+                            <h3 class="text-lg font-bold text-white mb-2 font-cairo">أناشيد الأطفال التعليمية</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-light">
+                                ترسيخ المفردات الأساسية (التحية، الأرقام، الألوان) بأناشيد جماعية حركية مشوقة تزيد من دافعية وحماس الصغار.
+                            </p>
+                        </div>
+                        <span class="text-[10px] text-amber-400/80 font-mono mt-4">إيقاع وحركة مبهجة</span>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl flex flex-col justify-between border-b-4 border-amber-500">
+                        <div>
+                            <div class="text-4xl font-black text-amber-400 font-mono mb-4">04</div>
+                            <h3 class="text-lg font-bold text-white mb-2 font-cairo">الخط والألعاب اللغوية</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-light">
+                                ورشة مبسطة لتجربة تخطيط الحروف والرموز بأسلوب الرسم والكتابة الفنية، مع ألعاب تفاعلية لترسيخ الذاكرة.
+                            </p>
+                        </div>
+                        <span class="text-[10px] text-amber-400/80 font-mono mt-4">رسم فني وتطبيق مرح</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- الشريحة 14: فاصل الورشة الرابعة (الفنون والرسوم المتحركة) -->
+            <section class="slide flex-col justify-center items-center text-center w-full h-full glass-panel rounded-3xl p-8 md:p-16 border border-orange-400/20 relative" data-section="الفنون والإبداع">
+                <div class="absolute inset-0 bg-radial-gradient from-orange-950/20 to-transparent pointer-events-none"></div>
+                <div class="w-24 h-24 rounded-2xl bg-orange-950/50 border border-orange-400/30 flex items-center justify-center text-5xl text-orange-400 mb-8 shadow-[0_0_30px_rgba(249,115,22,0.15)]">
+                    <i class="fas fa-palette animate-spin" style="animation-duration: 8s;"></i>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black font-cairo text-white mb-4">الورشة الرابعة</h1>
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-orange-400 mb-6">فضاء الفنون والرسوم المتحركة</h2>
+                <div class="w-16 h-1 bg-orange-400 my-4 rounded-full"></div>
+                <p class="text-lg md:text-2xl text-slate-300 max-w-2xl leading-relaxed">
+                    واحة غنية بالتعبير الإبداعي الحركي والتشكيلي لتعزيز الابتكار والتعاون الجماعي الفعّال
+                </p>
+            </section>
+
+            <!-- الشريحة 15: أهداف الورشة الفنية والإبداعية (العامة) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="الفنون والإبداع">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-6 border-r-4 border-orange-500 pr-4">أهداف ورشة الفنون والرسوم المتحركة</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                    
+                    <div class="glass-card-interactive p-5 rounded-2xl">
+                        <div class="text-2xl text-orange-400 mb-3"><i class="fas fa-magic"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">اكتشاف الأنشطة الإبداعية</h3>
+                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-light">
+                            التعرف على ورش فنية متنوعة تنمي الحس الجمالي وتفتح الأذهان لآليات التشكيل والرسم الحركي البسيط.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-interactive p-5 rounded-2xl">
+                        <div class="text-2xl text-orange-400 mb-3"><i class="fas fa-eye"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">تنمية الخيال الخصب</h3>
+                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-light">
+                            تمكين الأطفال من تخيل السيناريوهات ورسم الشخصيات الفنية والتعبير عن مشاعرهم بلغة الألوان المبتكرة والمرحة.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-interactive p-5 rounded-2xl">
+                        <div class="text-2xl text-orange-400 mb-3"><i class="fas fa-users"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">تعزيز روح التعاون والعمل الجماعي</h3>
+                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-light">
+                            تنفيذ لوحات وأنشطة جماعية كبرى تبث روح التضامن وتدعم التواصل والتفاعل الاجتماعي البناء بين الصغار.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-interactive p-5 rounded-2xl">
+                        <div class="text-2xl text-orange-400 mb-3"><i class="fas fa-puzzle-piece"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">التعلم الفعال باللعب</h3>
+                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-light">
+                            ربط المعلومات الأكاديمية والتربوية بحركات تفاعلية ورموز بصرية سهلة الفهم مدمجة بالتعلم واللعب الترفيهي.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-interactive p-5 rounded-2xl">
+                        <div class="text-2xl text-orange-400 mb-3"><i class="fas fa-person-running"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">التعبير الشفوي والجسدي</h3>
+                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-light">
+                            استخدام لغة التمثيل المسرحي الصامت والتنشيط اللغوي لتطوير ثقة الأطفال بأنفسهم وتوافقهم الحركي والذهني.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-interactive p-5 rounded-2xl">
+                        <div class="text-2xl text-orange-400 mb-3"><i class="fas fa-handshake-angle"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">أجواء الفرح والتعاون المثمر</h3>
+                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-light">
+                            بث السعادة والتعاون الإيجابي المستمر في نفوس الأطفال لترسيخ روح التكافل والمشاركة التعليمية المحبوبة.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- الشريحة 16: برنامج الورشة الفنية (ابتدائي) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="الفنون والإبداع">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-orange-500 pr-4">برنامج ورشة الفنون والرسوم المتحركة (ابتدائي)</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 w-full">
+                    
+                    <div class="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between border-t-2 border-orange-500">
+                        <div>
+                            <span class="text-xs font-bold text-orange-400 font-mono">الخطوة الأولى</span>
+                            <h3 class="text-base font-bold text-white mt-2 mb-2 font-cairo">01 — الاستقبال والتعارف</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-light">
+                                كسر الجليد واستقبال الطلاب بحرارة ولطف، مع تشجيعهم على تقديم أنفسهم بطريقة إبداعية ترفيهية مميزة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between border-t-2 border-orange-500">
+                        <div>
+                            <span class="text-xs font-bold text-orange-400 font-mono">الخطوة الثانية</span>
+                            <h3 class="text-base font-bold text-white mt-2 mb-2 font-cairo">02 — أناشيد وتنشيط</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-light">
+                                غناء أناشيد تربوية جماعية، والقيام بألعاب حركية وإيقاعية خفيفة تضبط تفاعل الاندماج والنشاط الجماعي.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between border-t-2 border-orange-500">
+                        <div>
+                            <span class="text-xs font-bold text-orange-400 font-mono">الخطوة الثالثة</span>
+                            <h3 class="text-base font-bold text-white mt-2 mb-2 font-cairo">03 — ألعاب تعليمية</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-light">
+                                تنفيذ مسابقات ذكية تفاعلية مبهجة مثل (لعبة التمثيل الصامت - الإيماء، لعبة الرسم الغامض، ولعبة التماثيل الحركية).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between border-t-2 border-orange-500">
+                        <div>
+                            <span class="text-xs font-bold text-orange-400 font-mono">الخطوة الرابعة</span>
+                            <h3 class="text-base font-bold text-white mt-2 mb-2 font-cairo">04 — الختام والتقدير</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-light">
+                                عرض الأعمال الفنية الإبداعية للطلاب، وتشجيعهم بكلمات تحفيزية رقيقة، وأخذ صور جماعية تذكارية مبهجة.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- الشريحة 17: مسار التطور المعرفي للطلاب (نفس الجدول تماماً) -->
+            <section class="slide flex-col justify-start w-full h-full glass-panel rounded-3xl p-6 md:p-12 overflow-y-auto" data-section="المسار التعليمي">
+                <h2 class="text-2xl md:text-4xl font-bold font-cairo text-white mb-8 border-r-4 border-purple-500 pr-4">رحلة التطور المعرفي والمسار التعليمي للطلاب</h2>
+                
+                <div class="relative flex flex-col md:flex-row justify-between items-center gap-8 w-full mt-10">
+                    <!-- الخط الرابط الخلفي في الشاشات الكبيرة -->
+                    <div class="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-orange-500 transform -translate-y-1/2 hidden md:block z-0"></div>
+                    
+                    <div class="glass-card-interactive p-6 rounded-2xl text-center w-full md:w-1/4 z-10 relative">
+                        <div class="w-12 h-12 rounded-full bg-slate-900 border-4 border-cyan-400 flex items-center justify-center font-bold text-white mx-auto mb-4">1</div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">الاكتشاف والبحث</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">التعرف المبدئي وحضور الزيارات البيداغوجية واللقاءات التعريفية الملهمة.</p>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl text-center w-full md:w-1/4 z-10 relative">
+                        <div class="w-12 h-12 rounded-full bg-slate-900 border-4 border-purple-400 flex items-center justify-center font-bold text-white mx-auto mb-4">2</div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">التطبيق والتجربة</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">المشاركة الفعالة في الورش التطبيقية وتركيب وتعديل الروبوتات البسيطة.</p>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl text-center w-full md:w-1/4 z-10 relative">
+                        <div class="w-12 h-12 rounded-full bg-slate-900 border-4 border-amber-400 flex items-center justify-center font-bold text-white mx-auto mb-4">3</div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">التصميم والابتكار</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">بناء وتطوير خوارزميات برمجية فريدة لحل المشكلات بطرق ذكية ومستقلة.</p>
+                    </div>
+
+                    <div class="glass-card-interactive p-6 rounded-2xl text-center w-full md:w-1/4 z-10 relative">
+                        <div class="w-12 h-12 rounded-full bg-slate-900 border-4 border-orange-400 flex items-center justify-center font-bold text-white mx-auto mb-4">4</div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-cairo">قيادة الغد الرقمي</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">التميز والريادة في صياغة الحلول التكنولوجية الذكية لخدمة وتطوير المجتمع.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الشريحة 18: الخاتمة والأسئلة (نفس النص الأصلي تماماً) -->
+            <section class="slide flex-col justify-center items-center text-center w-full h-full glass-panel rounded-3xl p-8 md:p-16 border border-orange-400/15 relative overflow-hidden" data-section="الخاتمة">
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="w-20 h-20 rounded-full bg-orange-950/40 border border-orange-400/20 flex items-center justify-center text-4xl text-orange-400 mb-8 shadow-2xl">
+                    <i class="fas fa-question-circle animate-pulse"></i>
+                </div>
+                
+                <h1 class="text-3xl md:text-5xl font-black font-cairo text-white leading-tight mb-6">
+                    هل لديكم أي أسئلة أو استفسارات؟
+                </h1>
+                
+                <div class="w-20 h-1 bg-gradient-to-r from-orange-400 to-amber-500 my-6 rounded-full"></div>
+                
+                <p class="text-lg md:text-xl text-slate-300 max-w-3xl leading-relaxed mb-8 font-light">
+                    نشكركم جزيل الشكر والتقدير على مشاركتكم وتفاعلكم الرائع والملهم خلال هذه الرحلة العلمية البيداغوجية المتكاملة.
+                </p>
+                
+                <div class="bg-slate-900/60 border border-white/5 rounded-2xl px-6 py-4 inline-block shadow-inner">
+                    <p class="text-sm md:text-base text-purple-300 font-bold font-cairo">
+                        نتمنى لجميع أبنائنا وبناتنا الطلاب مستقبلاً تكنولوجياً مشرقاً ومتميزاً وحافلاً بالريادة والتميز!
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- لوحة التحكم السفلية والملاحة التفاعلية -->
+        <footer class="w-full max-w-7xl mx-auto flex flex-col md:flex-row gap-4 justify-between items-center bg-slate-900/50 backdrop-blur-md p-4 rounded-2xl border border-white/5 shadow-md">
+            
+            <!-- أزرار التحكم الفنية بالفهرس والتمرير التلقائي والتصدير للـ PDF -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleSidebar()" class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition border border-white/5 flex items-center justify-center" title="فهرس الشرائح">
+                    <i class="fas fa-list-ul"></i>
+                </button>
+                <button onclick="toggleAutoplay()" id="autoplayBtn" class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition border border-white/5 flex items-center justify-center" title="عرض تلقائي">
+                    <i id="playIcon" class="fas fa-play"></i>
+                </button>
+                <button onclick="window.print()" class="w-10 h-10 rounded-xl bg-purple-950/60 hover:bg-purple-900/80 text-purple-200 transition border border-purple-500/30 flex items-center justify-center" title="تصدير كـ PDF أو طباعة">
+                    <i class="fas fa-file-pdf"></i>
+                </button>
+            </div>
+
+            <!-- أزرار التحكم في الشرائح والسفر للأمام والخلف -->
+            <div class="flex items-center gap-4">
+                <button onclick="prevSlide()" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-300 transition border border-white/5 flex items-center gap-2 text-sm md:text-base">
+                    <span>السابق</span>
+                    <i class="fas fa-arrow-left text-xs"></i>
+                </button>
+                
+                <button onclick="nextSlide()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:brightness-110 active:scale-95 text-white font-bold transition flex items-center gap-2 text-sm md:text-base shadow-lg shadow-cyan-500/10">
+                    <i class="fas fa-arrow-right text-xs"></i>
+                    <span>التالي</span>
+                </button>
+            </div>
+
+            <!-- الملاحظة والإرشادات السريعة للمستخدم -->
+            <div class="hidden md:flex items-center gap-4 text-xs text-slate-400">
+                <span>استخدم أسهم الكيبورد <i class="fas fa-keyboard text-slate-300 mx-1"></i> أو اسحب الشاشة <i class="fas fa-fingerprint text-slate-300 mx-1"></i> للتنقل</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- الفهرس الجانبي السريع للشرائح (Sidebar) -->
+    <div id="sidebar" class="fixed top-0 right-0 bottom-0 w-80 bg-slate-950/95 backdrop-blur-xl border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 ease-in-out p-6 shadow-2xl flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
+                <h3 class="font-bold text-lg font-cairo text-white">فهرس شرائح العرض</h3>
+                <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- قائمة الشرائح بروابط مباشرة -->
+            <div class="space-y-2 overflow-y-auto max-h-[70vh] pr-1" id="sidebarList">
+                <!-- يتم التعبئة ديناميكياً برمجياً -->
+            </div>
+        </div>
+        
+        <div class="pt-4 border-t border-white/10 text-center text-xs text-slate-500">
+            الزيارة البيداغوجية المدرسية &copy; 2026
+        </div>
+    </div>
+
+    <!-- التحكم التفاعلي بالشرائح عن طريق السحب ولوحة المفاتيح -->
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const currentSectionTitle = document.getElementById('currentSectionTitle');
+        const sidebarList = document.getElementById('sidebarList');
+        const autoplayBtn = document.getElementById('autoplayBtn');
+        const playIcon = document.getElementById('playIcon');
+        
+        let currentSlideIndex = 0;
+        let autoplayInterval = null;
+        let isAutoplayActive = false;
+
+        // أسماء مخصصة لكل شريحة لعرضها بالفهرس
+        const slideNames = [
+            "زيارة بيداغوجية - غلاف",
+            "جدول الأعمال والورش الأربعة",
+            "ورشة 1: فاصل الروبوتات",
+            "ورشة 1: التطبيقات والتعريف",
+            "ورشة 1: مسابقة واختبارات",
+            "ورشة 2: فاصل الذكاء الاصطناعي",
+            "ورشة 2: المفهوم والمستقبل",
+            "ورشة 2: جدول التطبيقات الذكية",
+            "ورشة 2: الألعاب والأنشطة",
+            "ورشة 2: اختبارات وتكريم",
+            "ورشة 3: فاصل اللغات العالمية",
+            "ورشة 3: أهداف ورشة اللغات",
+            "ورشة 3: مخطط الورشة اللغوية",
+            "ورشة 4: فاصل الفنون والرسوم",
+            "ورشة 4: أهداف الورشة الإبداعية",
+            "ورشة 4: برنامج الورشة الفنية",
+            "المسار التعليمي وتطور المعرفة",
+            "الختام والأسئلة"
+        ];
+
+        // تهيئة الفهرس الجانبي بذكاء
+        function initSidebar() {
+            sidebarList.innerHTML = '';
+            slideNames.forEach((name, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-right px-4 py-2.5 rounded-xl transition-all text-sm font-medium flex items-center justify-between ${idx === currentSlideIndex ? 'bg-gradient-to-l from-cyan-950/60 to-purple-950/60 text-cyan-400 border border-cyan-400/30 font-bold' : 'hover:bg-white/5 text-slate-300'}`;
+                btn.onclick = () => {
+                    goToSlide(idx);
+                    toggleSidebar();
+                };
+                
+                // تحديد أيقونة مناسبة لنوع الشريحة
+                let iconClass = "fa-circle";
+                if (idx === 0) iconClass = "fa-school";
+                else if (idx === 1) iconClass = "fa-rectangle-list";
+                else if ([2,3,4].includes(idx)) iconClass = "fa-robot";
+                else if ([5,6,7,8,9].includes(idx)) iconClass = "fa-brain";
+                else if ([10,11,12].includes(idx)) iconClass = "fa-language";
+                else if ([13,14,15].includes(idx)) iconClass = "fa-palette";
+                else if (idx === 16) iconClass = "fa-route";
+                else if (idx === 17) iconClass = "fa-question-circle";
+
+                btn.innerHTML = `
+                    <span class="flex items-center gap-3">
+                        <i class="fas ${iconClass} text-xs opacity-70"></i>
+                        <span>${name}</span>
+                    </span>
+                    <span class="text-xs font-mono opacity-50">${idx + 1}</span>
+                `;
+                sidebarList.appendChild(btn);
+            });
+        }
+
+        // تحديث حالة الشريحة النشطة والتقدم
+        function updatePresentation() {
+            slides.forEach((slide, idx) => {
+                slide.classList.remove('active');
+                if (idx === currentSlideIndex) {
+                    slide.classList.add('active');
+                }
+            });
+
+            // حساب نسبة التقدم العلوي
+            const progressPercent = ((currentSlideIndex) / (slides.length - 1)) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // تحديث الرقم التسلسلي للعداد السفلي
+            slideCounter.textContent = `${currentSlideIndex + 1} / ${slides.length}`;
+
+            // تحديث اسم القسم النشط في الترويسة العليا
+            const activeSection = slides[currentSlideIndex].getAttribute('data-section');
+            currentSectionTitle.textContent = activeSection || "عام";
+
+            // إعادة بناء الفهرس الجانبي للحفاظ على تحديد الخيار الحالي
+            initSidebar();
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slides.length - 1) {
+                currentSlideIndex++;
+            } else {
+                currentSlideIndex = 0; // العودة للأول عند النهاية
+            }
+            updatePresentation();
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+            } else {
+                currentSlideIndex = slides.length - 1; // الذهاب للأخير
+            }
+            updatePresentation();
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            updatePresentation();
+        }
+
+        // التبديل في إظهار الفهرس الجانبي
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+            } else {
+                sidebar.classList.add('translate-x-full');
+            }
+        }
+
+        // تشغيل وإيقاف العرض التلقائي للشرائح
+        function toggleAutoplay() {
+            if (isAutoplayActive) {
+                clearInterval(autoplayInterval);
+                isAutoplayActive = false;
+                autoplayBtn.classList.remove('bg-purple-600');
+                autoplayBtn.classList.add('bg-slate-800/80');
+                playIcon.className = 'fas fa-play';
+            } else {
+                isAutoplayActive = true;
+                autoplayBtn.classList.remove('bg-slate-800/80');
+                autoplayBtn.classList.add('bg-purple-600', 'text-white');
+                playIcon.className = 'fas fa-pause';
+                autoplayInterval = setInterval(() => {
+                    nextSlide();
+                }, 7500); // تغيير الشريحة تلقائياً كل 7.5 ثوانٍ
+            }
+        }
+
+        // ملاحة الشرائح عبر لوحة المفاتيح
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // دعم السحب واللمس للأجهزة اللوحية والمحمولة
+        let touchstartX = 0;
+        let touchendX = 0;
+
+        function handleGesture() {
+            // بسبب الاتجاه من اليمين لليسار (RTL)
+            if (touchendX < touchstartX - 60) {
+                nextSlide(); // سحب لليسار يمرر للأمام
+            }
+            if (touchendX > touchstartX + 60) {
+                prevSlide(); // سحب لليمين يعيد للخلف
+            }
+        }
+
+        document.addEventListener('touchstart', (e) => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, false);
+
+        document.addEventListener('touchend', (e) => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, false);
+
+        // تشغيل التهيئة والوظائف عند التحميل المباشر للنافذة
+        window.onload = function() {
+            updatePresentation();
+            initSidebar();
+        }
+    </script>
+</body>
+</html>
